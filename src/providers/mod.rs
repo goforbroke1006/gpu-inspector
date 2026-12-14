@@ -1,5 +1,6 @@
 //! Local GPU discovery. Everything here reads only from this machine
-//! (sysfs, local files, locally installed vendor tools) — no network.
+//! (sysfs / Windows WMI and registry, local files, locally installed
+//! vendor tools) — no network.
 
 pub mod amd;
 pub mod intel;
@@ -7,13 +8,18 @@ pub mod nouveau;
 pub mod nvidia;
 pub mod pci;
 pub mod pci_ids;
+pub mod windows;
 
 use crate::gpu::{Gpu, Vendor};
 
 /// Discover all GPUs on the local machine and enrich them with
 /// vendor-specific details where available.
 pub fn detect() -> Vec<Gpu> {
-    let mut gpus = pci::scan();
+    let mut gpus = if cfg!(windows) {
+        windows::scan()
+    } else {
+        pci::scan()
+    };
     let names = pci_ids::PciIds::load();
 
     for gpu in &mut gpus {

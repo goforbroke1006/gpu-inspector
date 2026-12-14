@@ -5,7 +5,9 @@ use crate::gpu::{Gpu, Vendor};
 
 pub fn enrich(gpus: &mut [Gpu]) {
     for gpu in gpus.iter_mut().filter(|g| g.vendor == Vendor::Intel) {
-        if is_root_bus(&gpu.pci_slot) && gpu.vram_total_bytes.is_none() {
+        // Windows reports a small "dedicated" carve-out for these; it is
+        // still system RAM, so treat it as shared.
+        if is_root_bus(&gpu.pci_slot) {
             gpu.shared_memory = true;
         }
     }

@@ -28,7 +28,7 @@ jobs:
             target: aarch64-apple-darwin
             bin: gpu-inspector
             asset: gpu-inspector-macos-arm64
-          - os: macos-latest
+          - os: macos-15-intel
             target: x86_64-apple-darwin
             bin: gpu-inspector
             asset: gpu-inspector-macos-amd64
@@ -41,7 +41,6 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Test
-        if: matrix.target != 'x86_64-apple-darwin'
         run: cargo test --release --target ${{ matrix.target }}
 
       - name: Build

@@ -5,6 +5,7 @@ pub enum Vendor {
     Nvidia,
     Amd,
     Intel,
+    Apple,
     Other(u16),
 }
 
@@ -14,6 +15,7 @@ impl Vendor {
             0x10de => Vendor::Nvidia,
             0x1002 | 0x1022 => Vendor::Amd,
             0x8086 => Vendor::Intel,
+            0x106b => Vendor::Apple,
             other => Vendor::Other(other),
         }
     }
@@ -25,6 +27,7 @@ impl fmt::Display for Vendor {
             Vendor::Nvidia => write!(f, "NVIDIA"),
             Vendor::Amd => write!(f, "AMD"),
             Vendor::Intel => write!(f, "Intel"),
+            Vendor::Apple => write!(f, "Apple"),
             Vendor::Other(id) => write!(f, "Unknown (0x{id:04x})"),
         }
     }

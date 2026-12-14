@@ -1,9 +1,10 @@
 //! Local GPU discovery. Everything here reads only from this machine
-//! (sysfs / Windows WMI and registry, local files, locally installed
+//! (sysfs / Windows WMI and registry / macOS system_profiler, local files, locally installed
 //! vendor tools) — no network.
 
 pub mod amd;
 pub mod intel;
+pub mod macos;
 pub mod nouveau;
 pub mod nvidia;
 pub mod pci;
@@ -17,6 +18,8 @@ use crate::gpu::{Gpu, Vendor};
 pub fn detect() -> Vec<Gpu> {
     let mut gpus = if cfg!(windows) {
         windows::scan()
+    } else if cfg!(target_os = "macos") {
+        macos::scan()
     } else {
         pci::scan()
     };
